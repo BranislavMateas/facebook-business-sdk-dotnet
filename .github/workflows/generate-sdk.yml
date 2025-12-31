@@ -1,0 +1,78 @@
+name: Generate C# SDK
+
+on:
+  workflow_dispatch:
+    inputs:
+      api_version:
+        description: 'Facebook API Version (e.g., v18.0)'
+        required: false
+        default: 'v18.0'
+  schedule:
+    # Run weekly on Monday at 2 AM UTC to check for API spec updates
+    - cron: '0 2 * * 1'
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Install dependencies
+        run: |
+          cd codegen
+          npm install
+          npm run build
+          cd ..
+
+      - name: Generate SDK
+        run: |
+          chmod +x scripts/generate-sdk.sh
+          ./scripts/generate-sdk.sh ${{ github.event.inputs.api_version || 'v18.0' }}
+
+      - name: Check for changes
+        id: changes
+        run: |
+          if git diff --quiet; then
+            echo "has_changes=false" >> $GITHUB_OUTPUT
+          else
+            echo "has_changes=true" >> $GITHUB_OUTPUT
+            git diff --name-only
+          fi
+
+      - name: Commit generated code
+        if: steps.changes.outputs.has_changes == 'true'
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action (SDK Generator)"
+          git add src/ FacebookBusinessSDK.csproj
+          git commit -m "Auto-generated SDK from API specs
+
+Generated with Facebook Business SDK Codegen
+API Version: ${{ github.event.inputs.api_version || 'v18.0' }}
+Workflow Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+
+      - name: Push changes
+        if: steps.changes.outputs.has_changes == 'true'
+        run: |
+          git push origin HEAD:${{ github.ref }}
+
+      - name: Comment on PR
+        if: github.event_name == 'pull_request' && steps.changes.outputs.has_changes == 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: '✅ SDK has been regenerated from the latest API specs.'
+            })

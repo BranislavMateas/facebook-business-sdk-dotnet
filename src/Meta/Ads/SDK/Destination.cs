@@ -1,0 +1,139 @@
+/*
+ * Copyright (c) Meta Platforms, Inc. and affiliates.
+ * All rights reserved.
+ *
+ * This source code is licensed under the license found in the
+ * LICENSE file in the root directory of this source tree.
+ */
+
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using Newtonsoft.Json;
+using Meta.Ads.SDK.Interfaces;
+using Meta.Ads.SDK.Utilities;
+
+namespace Meta.Ads.SDK
+{
+    /// <summary>
+    /// This class is auto-generated.
+    ///
+    /// For any issues or feature requests related to this class, please let us know
+    /// on github and we'll fix in our codegen framework. We'll not be able to accept
+    /// pull request for this class.
+    /// </summary>
+    public class Destination : APINode
+    {
+        [JsonProperty("address")]
+        public string? Address { get; set; }
+
+        [JsonProperty("applinks")]
+        public CatalogItemAppLinks? Applinks { get; set; }
+
+        [JsonProperty("category_specific_fields")]
+        public CatalogSubVerticalList? CategorySpecificFields { get; set; }
+
+        [JsonProperty("currency")]
+        public string? Currency { get; set; }
+
+        [JsonProperty("custom_label_0")]
+        public string? CustomLabel0 { get; set; }
+
+        [JsonProperty("custom_label_1")]
+        public string? CustomLabel1 { get; set; }
+
+        [JsonProperty("custom_label_2")]
+        public string? CustomLabel2 { get; set; }
+
+        [JsonProperty("custom_label_3")]
+        public string? CustomLabel3 { get; set; }
+
+        [JsonProperty("custom_label_4")]
+        public string? CustomLabel4 { get; set; }
+
+        [JsonProperty("custom_number_0")]
+        public long? CustomNumber0 { get; set; }
+
+        [JsonProperty("custom_number_1")]
+        public long? CustomNumber1 { get; set; }
+
+        [JsonProperty("custom_number_2")]
+        public long? CustomNumber2 { get; set; }
+
+        [JsonProperty("custom_number_3")]
+        public long? CustomNumber3 { get; set; }
+
+        [JsonProperty("custom_number_4")]
+        public long? CustomNumber4 { get; set; }
+
+        [JsonProperty("description")]
+        public string? Description { get; set; }
+
+        [JsonProperty("destination_id")]
+        public string? DestinationId { get; set; }
+
+        [JsonProperty("id")]
+        public string? Id { get; set; }
+
+        [JsonProperty("image_fetch_status")]
+        public ImageFetchStatus? ImageFetchStatus { get; set; }
+
+        [JsonProperty("images")]
+        public List<string>? Images { get; set; }
+
+        [JsonProperty("name")]
+        public string? Name { get; set; }
+
+        [JsonProperty("price")]
+        public string? Price { get; set; }
+
+        [JsonProperty("price_change")]
+        public string? PriceChange { get; set; }
+
+        [JsonProperty("sanitized_images")]
+        public List<string>? SanitizedImages { get; set; }
+
+        [JsonProperty("tags")]
+        public List<string>? Tags { get; set; }
+
+        [JsonProperty("types")]
+        public List<string>? Types { get; set; }
+
+        [JsonProperty("unit_price")]
+        public Object? UnitPrice { get; set; }
+
+        [JsonProperty("url")]
+        public string? Url { get; set; }
+
+        [JsonProperty("visibility")]
+        public Visibility? Visibility { get; set; }
+
+        public Destination()
+        {
+        }
+
+        public Destination(string id, APIContext context)
+        {
+            this.Id = id;
+            this.Context = context;
+        }
+
+        public class ImageFetchStatus
+        {
+            public const string DirectUpload = "DIRECT_UPLOAD";
+            public const string Fetched = "FETCHED";
+            public const string FetchFailed = "FETCH_FAILED";
+            public const string NoStatus = "NO_STATUS";
+            public const string Outdated = "OUTDATED";
+            public const string PartialFetch = "PARTIAL_FETCH";
+        }
+
+        public class Visibility
+        {
+            public const string Published = "PUBLISHED";
+            public const string Staging = "STAGING";
+        }
+
+    }
+}
